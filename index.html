@@ -361,7 +361,7 @@ footer{padding:64px 0 30px}
       <div id="revisao"><p class="vazio">Nenhum item ainda. Escolha os centos, salgados, bolos, quiches, kits ou buffets acima e o resumo aparece aqui.</p></div>
       <div class="tot"><span>Total dos itens</span><b id="revTot">R$ 0,00</b></div>
       <p class="note" id="revSinal" style="margin-top:6px"></p>
-      <p class="note" style="margin-top:8px">Entrega custa R$ 8,00; retirada na loja não paga taxa. Ao enviar, a Wagna confirma seu pedido pelo WhatsApp e combina o sinal de 50% no Pix.</p>
+      <p class="note" style="margin-top:8px">Entrega custa R$ 8,00; retirada na loja não paga taxa. Ao enviar, confirmamos seu pedido pelo WhatsApp e combinamos o sinal de 50% no Pix.</p>
       <div class="acts">
         <button class="btn b-ink" type="button" id="continuarChat">Continuar no atendimento</button>
       </div>
@@ -409,8 +409,8 @@ footer{padding:64px 0 30px}
 /* =====================================================================
    CONFIGURAÇÃO DA LOJA
    ---------------------------------------------------------------------
-   WHATSAPP DA LOJA: 556399812733 — (63) 9981-2733, da Wagna Lima,
-   número oficial do cardápio. É o único lugar do site inteiro que usa o
+   WHATSAPP DA LOJA: 556399812733 — (63) 9981-2733,
+   número oficial da loja. É o único lugar do site inteiro que usa o
    número: todos os botões de WhatsApp (enviar pedido, falar com a equipe
    e o atendimento) leem daqui.
    ===================================================================== */
@@ -429,7 +429,7 @@ $('tema').addEventListener('click',function(){
   raiz.dataset.theme=(atual==='dark')?'light':'dark';
 });
 
-/* ---------- cardápio oficial da loja (PDF da Wagna, jul/2026) ---------- */
+/* ---------- cardápio oficial da loja (jul/2026) ---------- */
 var LOJA={antecedencia:2};
 var CENTOS=[
  {id:'cento-assados',nome:'Cento de Salgados Assados',preco:160,info:'100 unidades · salgados de 30 a 35g',
@@ -768,7 +768,7 @@ function duvidaC(){
   var opts=[{t:'Fazer pedido',go:inicioC}];
   var link=linkWhats('Olá! Vim pelo site da Caseiros da Vovó e tenho uma dúvida.');
   if(link)opts.push({t:'Falar no WhatsApp',href:link});
-  botC('Respostas rápidas:\n\n• Cento de Salgados (100 un): assados '+brl(160)+' · fritos '+brl(150)+'\n• Pão de queijo: '+brl(2.5)+' (25g) e '+brl(4.5)+' (100g)\n• Gourmet: mini hambúrguer '+brl(4.5)+', mini cachorro quente '+brl(3.5)+', mini sonho '+brl(3)+'\n• Bolos caseiros gourmet: '+brl(60)+' a '+brl(65)+'\n• Quiches: '+brl(95)+' a '+brl(110)+'\n• Kits já montados (serve 10, sem troca de itens): manhã '+brl(189)+', tarde '+brl(199)+', entradas '+brl(179)+' (canapés, salgados e finger food)\n• Cento: monte com até 4 sabores\n• Buffets base 30 pessoas: café colonial '+brl(890)+' e salgados e doces '+brl(790)+'\n• Buffet eventos: Entregue '+brl(43.9)+'/pessoa, Completo '+brl(59.9)+'/pessoa\n• Taxa de entrega: '+brl(8)+' · Sinal de 50% no Pix para confirmar a encomenda, combinado com a Wagna pelo WhatsApp\n• Tudo é sob encomenda, 100% artesanal, sem pronta entrega — pedimos '+LOJA.antecedencia+' dias de antecedência\n• Pedidos com a Wagna Lima: (63) 9981-2733',opts);
+  botC('Respostas rápidas:\n\n• Cento de Salgados (100 un): assados '+brl(160)+' · fritos '+brl(150)+'\n• Pão de queijo: '+brl(2.5)+' (25g) e '+brl(4.5)+' (100g)\n• Gourmet: mini hambúrguer '+brl(4.5)+', mini cachorro quente '+brl(3.5)+', mini sonho '+brl(3)+'\n• Bolos caseiros gourmet: '+brl(60)+' a '+brl(65)+'\n• Quiches: '+brl(95)+' a '+brl(110)+'\n• Kits já montados (serve 10, sem troca de itens): manhã '+brl(189)+', tarde '+brl(199)+', entradas '+brl(179)+' (canapés, salgados e finger food)\n• Cento: monte com até 4 sabores\n• Buffets base 30 pessoas: café colonial '+brl(890)+' e salgados e doces '+brl(790)+'\n• Buffet eventos: Entregue '+brl(43.9)+'/pessoa, Completo '+brl(59.9)+'/pessoa\n• Taxa de entrega: '+brl(8)+' · Sinal de 50% no Pix para confirmar a encomenda, combinado pelo WhatsApp\n• Tudo é sob encomenda, 100% artesanal, sem pronta entrega — pedimos '+LOJA.antecedencia+' dias de antecedência\n• WhatsApp da loja: (63) 9981-2733',opts);
 }
 function saboresPickC(id,next){
   var cento=achar(id);var campo=(id==='cento-assados')?'saboresAssados':'saboresFritos';
@@ -864,12 +864,12 @@ function resumoC(){
   if(d.saboresFritos)html+='<small style="color:var(--mute);display:block;margin-top:6px">Sabores do cento de fritos: '+esc(d.saboresFritos)+'</small>';
   botC('Confere o seu pedido:').then(function(){
     var el=addC('','sum');
-    el.innerHTML=html+'<small style="color:var(--mute);display:block;margin-top:8px">'+esc(d.nome)+' · '+esc(d.ent==='entrega'?d.end:'Retirada na loja')+' · '+esc(d.pag)+'</small>'+(d.obs?'<small style="color:var(--mute);display:block;margin-top:4px">Obs.: '+esc(d.obs)+'</small>':'')+'<div class="tot">'+brl(tot)+'</div><small style="color:var(--mute)">Sinal de 50% no Pix: '+brl(tot/2)+'. A Wagna confirma a encomenda com você pelo WhatsApp.</small>';
+    el.innerHTML=html+'<small style="color:var(--mute);display:block;margin-top:8px">'+esc(d.nome)+' · '+esc(d.ent==='entrega'?d.end:'Retirada na loja')+' · '+esc(d.pag)+'</small>'+(d.obs?'<small style="color:var(--mute);display:block;margin-top:4px">Obs.: '+esc(d.obs)+'</small>':'')+'<div class="tot">'+brl(tot)+'</div><small style="color:var(--mute)">Sinal de 50% no Pix: '+brl(tot/2)+'. Confirmamos a encomenda com você pelo WhatsApp.</small>';
     msgs.scrollTop=msgs.scrollHeight;
     var link=linkWhats(textoPedido(d));
     var opts=[];
     opts.push({t:'Confirmar aqui no site',solid:true,go:function(){
-      botC('Pedido enviado! A Wagna confirma com você pelo WhatsApp e combina o sinal de 50% no Pix. Obrigada!',[
+      botC('Pedido enviado! Confirmamos com você pelo WhatsApp e combinamos o sinal de 50% no Pix. Obrigada!',[
         {t:'Novo pedido',go:inicioC}]);
     }});
     if(link)opts.push({t:'Enviar pelo WhatsApp',wa:true,go:function(){
